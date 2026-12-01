@@ -6,9 +6,9 @@
 
 # Mihaela Aghirculesei
 
-### Fullstack Developer · Python / FastAPI · Angular · TypeScript
+### Fullstack Developer · Python / FastAPI · Java / Spring Boot · Angular
 
-I build web applications end-to-end – from async FastAPI back ends to accessible Angular front ends, backed by tests and CI quality gates.
+I build web applications end-to-end – back ends with FastAPI and Spring Boot, accessible Angular front ends – backed by tests, CI quality gates and documented architecture decisions.
 
 [![Portfolio](https://img.shields.io/badge/Portfolio-aghirculesei.de-FF5722?style=for-the-badge&logo=google-chrome&logoColor=white)](https://aghirculesei.de/)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Profile-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/mihaela-aghirculesei-84147a23b/)
@@ -33,16 +33,46 @@ I build web applications end-to-end – from async FastAPI back ends to accessib
 
 ## 👩‍💻 About Me
 
-Software developer with a bachelor's degree in economics (business informatics) and an AZAV-certified qualification. I build web applications end-to-end: **back ends with Python/FastAPI, PostgreSQL and Redis** and **front ends with Angular & TypeScript** (also Next.js / React and Vue / Nuxt) – including tests, CI/CD and monitoring. Several applications are live in production – including a client website I built end-to-end, from architecture to deployment, on my own.
+Software developer with a bachelor's degree in economics (business informatics) and an AZAV-certified qualification. I build web applications end-to-end: **back ends with Python/FastAPI and Java/Spring Boot, PostgreSQL and Redis** and **front ends with Angular & TypeScript** (also Next.js / React and Vue / Nuxt) – including tests, CI/CD and monitoring. Several applications are live in production – including a client website I built end-to-end, from architecture to deployment, on my own.
 
-Before that, **project coordination** on automotive and IT development projects: requirements management, Jira/DMS, release processes, and facilitating alignment meetings with up to 150 participants. I bring that dual perspective – delivery **and** coordination – to every team.
+Before that, **project coordination** on automotive and IT development projects: requirements management, Jira/DMS, release processes, and facilitating alignment meetings with up to 150 participants. I bring that dual perspective – delivery **and** coordination – to every team. That is why I like building software for exactly that world: charging infrastructure over OCPP, assistants for technical documentation such as requirement specs, and accessibility checks under the BFSG.
 
 - ♿ Focus on accessibility (WCAG 2.1 AA / BFSG) and automated quality assurance
 - 🤝 Open-source contribution: [MapLibre GL JS](https://github.com/maplibre/maplibre-gl-js) – docs note for Vite-based SSR frameworks (Nuxt, SvelteKit, Astro), [PR #8766](https://github.com/maplibre/maplibre-gl-js/pull/8766) merged
 
 ---
 
+## 🧭 How I work – verifiable in 5 minutes
+
+Show, don't tell – every row links straight to the evidence:
+
+| | |
+|:--|:--|
+| **Explain decisions** | **45 architecture decision records** across 4 projects, e.g. [idempotency for OCPP transactions](https://github.com/MihaelaAghirculesei/chargehub-csms/blob/main/docs/adr/0016-transaction-identity-and-idempotency.md), [tenant isolation with row-level security](https://github.com/MihaelaAghirculesei/normeon-german-technical-rag/blob/main/docs/adr/0004-tenant-isolation-with-rls.md), [exit codes as a CI gate](https://github.com/MihaelaAghirculesei/bfsg-scanner/blob/main/docs/adr/0003-failon-threshold-and-exit-codes.md) |
+| **Ship in small steps** | **over 240 merged pull requests** in three public repos: [chargehub-csms](https://github.com/MihaelaAghirculesei/chargehub-csms/pulls?q=is%3Apr+is%3Amerged) · [normeon](https://github.com/MihaelaAghirculesei/normeon-german-technical-rag/pulls?q=is%3Apr+is%3Amerged) · [bfsg-scanner](https://github.com/MihaelaAghirculesei/bfsg-scanner/pulls?q=is%3Apr+is%3Amerged) |
+| **Enforce quality automatically** | The build fails on architecture violations, nullness errors or coverage below 80% – [chargehub-csms quality gates](https://github.com/MihaelaAghirculesei/chargehub-csms#quality-gates) |
+| **Review security** | My own security review found a cross-tenant data leak, closed with regression tests (dineos) · [SecureNotes Lab](https://github.com/MihaelaAghirculesei/secure-notes-lab) |
+| **Try it live** | [normeon demo](https://normeon.onrender.com) · [bfsg-scanner sample report](https://mihaelaaghirculesei.github.io/bfsg-scanner/) · [client project Alina Moments](https://alina-moments-photography.vercel.app) |
+
+---
+
 ## 🎨 Featured Projects
+
+### ⚡ [chargehub-csms](https://github.com/MihaelaAghirculesei/chargehub-csms) · Charging station management system (OCPP 1.6J)
+A Java/Spring Boot back end that talks to EV charge points over OCPP 1.6J: charge points register, are monitored live, authorize charging cards (idTags) and record charging sessions with meter values – even when messages arrive late, twice or out of order. It will feed the [ChargeHub dashboard](https://github.com/MihaelaAghirculesei/ChargeHub).
+
+- **Protocol:** own OCPP-J codec, validation against the official OCPP JSON schemas, WebSocket endpoint, outbound calls matched with their answers
+- **Resilience:** charge point simulator (demo with 100 charge points, one virtual thread each) with a chaos profile: dropped connections, repeated calls, clock skew; repeated messages recognised, offline transactions, scheduled jobs on one instance only via a PostgreSQL advisory lock
+- **Architecture:** modular monolith on Spring Modulith, module boundaries enforced by ArchUnit tests, 20 architecture decision records
+- **Quality:** over 100 merged PRs; the build fails on formatting drift, Error Prone/NullAway findings, architecture violations and coverage below 80%; CodeQL, SonarQube Cloud, Testcontainers
+
+**Tech:** Java 25 • Spring Boot 4 • Spring Modulith • PostgreSQL • Flyway • Gradle • JUnit 5 • Testcontainers • ArchUnit • Docker
+
+🚧 In active development – next: tariffs and charge detail records (CDR)
+
+<div align="center">
+<img src="https://capsule-render.vercel.app/api?type=soft&color=gradient&customColorList=6,11,20&height=10&width=1200" width="100%" alt=""/>
+</div>
 
 ### 🍽️ dineos · Real-time ordering system for restaurants
 A restaurant operating system built end-to-end on my own – back end, front end, infrastructure and deploy pipeline. Guests order and pay from a QR code at the table, the kitchen sees new orders instantly over WebSocket, and managers run tables, staff and the menu from a dashboard.
@@ -122,19 +152,23 @@ A CLI that scans an entire website for WCAG 2.1 AA violations and maps every fin
 | Project | Highlights | Stack |
 |:--|:--|:--|
 | 📸 **[Alina Moments Photography](https://alina-moments-photography.vercel.app)** · Client project<br/><sub>Portfolio website for a photographer, live</sub> | Built on my own from architecture to live deployment (over 400 commits, over 100 merged PRs), ≥95% test coverage, Lighthouse ≥95 (Accessibility), nonce-based CSP, 4 languages | Next.js 16 • React 19 • PostgreSQL |
-| ⚡ **[ChargeHub](https://github.com/MihaelaAghirculesei/ChargeHub)** · [Demo](https://charge-hub-one.vercel.app/de)<br/><sub>EV charging infrastructure dashboard</sub> | Nitro BFF in front of the Open Charge Map API, LLM free-text search with structured output, ~92% coverage gate, axe-core as a blocking CI gate | Nuxt 4 • Vue 3 • TypeScript |
+| ⚡ **[ChargeHub](https://github.com/MihaelaAghirculesei/ChargeHub)** · [Demo](https://charge-hub-one.vercel.app/de)<br/><sub>EV charging infrastructure dashboard, front end for chargehub-csms</sub> | Nitro BFF in front of the Open Charge Map API, LLM free-text search with structured output, ~92% coverage gate, axe-core as a blocking CI gate | Nuxt 4 • Vue 3 • TypeScript |
 | 🎂 **[Birthday Reminder Pro](https://birthday-reminder-aghirculesei.pages.dev/)**<br/><sub>Offline-first app for web and Android</sub> | Over 1,200 commits, over 2,000 unit and over 100 E2E tests, two-way Google Calendar sync, native Android notifications | Angular 22 • NgRx • Capacitor • Firebase |
 | 📅 **[Intelligent Family Calendar](https://github.com/MihaelaAghirculesei/intelligent-family-calendar)** · [Demo](https://mihaelaaghirculesei.github.io/intelligent-family-calendar/)<br/><sub>Weekly planner for families</sub> | Angular 17 → 22 with one commit per major version, zoneless, 125 Playwright E2E tests on Chromium, Firefox and WebKit, WCAG 2.2 AA | Angular 22 • Angular CDK • Playwright |
 | 🔒 **[SecureNotes Lab](https://github.com/MihaelaAghirculesei/secure-notes-lab)**<br/><sub>Security showcase</sub> | Built twice: 4 OWASP Top 10:2025 vulnerabilities plus CSRF introduced, documented and fixed, fixes proven with regression tests | Python • Flask • Bandit |
 | 🐍 **[Todo API](https://github.com/MihaelaAghirculesei/todo-api)** · [Live](https://todo-frontend-aghirculesei.onrender.com)<br/><sub>Team project (2 developers)</sub> | My contribution: the complete back end – Router → Service → Repository, 25/25 tests, API designed so the React front end could be built independently | FastAPI • SQLAlchemy 2.1 |
 
-*Training projects (AZAV-certified qualification, Developer Akademie):*
+<details>
+<summary><b>🎓 Training projects (AZAV-certified qualification, Developer Akademie)</b></summary>
+<br/>
 
 | Project | Highlights | Stack |
 |:--|:--|:--|
 | 💡 **[Pokédex](https://pokedex-aghirculesei.pages.dev/)** | Offline-first PWA, 242 unit and 21 E2E tests at 100% coverage, Lighthouse CI | TypeScript • Vite • Vitest |
 | 🔥 **[Join Kanban Board](https://join-aghirculesei.pages.dev/)**<br/><sub>Team project (5 developers)</sub> | Continued my fork on my own: Angular 17 → 22, 17 emulator tests for the Firestore rules, CodeQL, npm audit from 97 findings to 0 | Angular 22 • Firebase |
 | 🚀 **[El Pollo Loco](https://el-pollo-loco-aghirculesei.pages.dev/)** | 2D jump-and-run with no game framework: 20 object-oriented classes, pixel-perfect collision detection, ~60 FPS | HTML5 Canvas • JavaScript |
+
+</details>
 
 <details>
 <summary><b>📸 View screenshots</b></summary>
@@ -172,6 +206,7 @@ A CLI that scans an entire website for WCAG 2.1 AA violations and maps every fin
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
 ![SASS](https://img.shields.io/badge/SASS-CC6699?style=flat-square&logo=sass&logoColor=white)
+![Java](https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white)
 
 **Frontend**
 
@@ -195,6 +230,8 @@ A CLI that scans an entire website for WCAG 2.1 AA violations and maps every fin
 **Back end & Data**
 
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
+![Spring Boot](https://img.shields.io/badge/Spring_Boot-6DB33F?style=flat-square&logo=springboot&logoColor=white)
+![Flyway](https://img.shields.io/badge/Flyway-CC0200?style=flat-square&logo=flyway&logoColor=white)
 ![SQLAlchemy](https://img.shields.io/badge/SQLAlchemy-D71F00?style=flat-square&logo=sqlalchemy&logoColor=white)
 ![Pydantic](https://img.shields.io/badge/Pydantic_2-E92063?style=flat-square&logo=pydantic&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
@@ -214,6 +251,9 @@ A CLI that scans an entire website for WCAG 2.1 AA violations and maps every fin
 ![Jasmine](https://img.shields.io/badge/Jasmine-8A4182?style=flat-square&logo=jasmine&logoColor=white)
 ![Karma](https://img.shields.io/badge/Karma-56C2E6?style=flat-square)
 ![Pytest](https://img.shields.io/badge/Pytest-0A9EDC?style=flat-square&logo=pytest&logoColor=white)
+![JUnit 5](https://img.shields.io/badge/JUnit_5-25A162?style=flat-square&logo=junit5&logoColor=white)
+![Testcontainers](https://img.shields.io/badge/Testcontainers-291A3F?style=flat-square)
+![ArchUnit](https://img.shields.io/badge/ArchUnit-5A2D82?style=flat-square)
 ![axe-core](https://img.shields.io/badge/axe--core-6633CC?style=flat-square)
 ![WCAG 2.1 AA](https://img.shields.io/badge/WCAG_2.1_AA-005A9C?style=flat-square)
 
@@ -222,6 +262,7 @@ A CLI that scans an entire website for WCAG 2.1 AA violations and maps every fin
 ![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white)
 ![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
+![Gradle](https://img.shields.io/badge/Gradle-02303A?style=flat-square&logo=gradle&logoColor=white)
 ![OpenTelemetry](https://img.shields.io/badge/OpenTelemetry-000000?style=flat-square&logo=opentelemetry&logoColor=white)
 ![Prometheus](https://img.shields.io/badge/Prometheus-E6522C?style=flat-square&logo=prometheus&logoColor=white)
 ![Grafana](https://img.shields.io/badge/Grafana-F46800?style=flat-square&logo=grafana&logoColor=white)
@@ -240,7 +281,7 @@ A CLI that scans an entire website for WCAG 2.1 AA violations and maps every fin
 ## 💼 Background
 
 **Freelance Web & App Development** — Self-employed · since 10/2025<br/>
-End-to-end development of web applications – from requirements gathering to deployment, focusing on appointment-booking systems and automated communication solutions.
+End-to-end development of web applications – from requirements gathering to deployment (e.g. [Alina Moments Photography](https://alina-moments-photography.vercel.app), live), focusing on appointment-booking systems and automated communication solutions.
 
 **AZAV-certified Software Developer Qualification** — Developer Akademie GmbH · 10/2024 – 10/2025<br/>
 18 modules, 12+ projects – several as part of SCRUM/Kanban teams. Focus: Angular, TypeScript, REST APIs, Firebase, test automation, UI/UX (Figma).
@@ -262,7 +303,7 @@ Original title: Economist licențiat, specialization Contabilitate și informati
 
 <div align="center">
 
-<img src="https://github-readme-stats-iota-gray-47.vercel.app/api/top-langs/?username=MihaelaAghirculesei&layout=compact&theme=radical&hide_border=true&count_private=true&langs_count=7&exclude_repo=github-readme-streak-stats,github-readme-stats&hide=java,php&custom_title=Most%20used%20languages" width="290" alt="Most used languages"/>
+<img src="https://github-readme-stats-iota-gray-47.vercel.app/api/top-langs/?username=MihaelaAghirculesei&layout=compact&theme=radical&hide_border=true&count_private=true&langs_count=7&exclude_repo=github-readme-streak-stats,github-readme-stats&hide=php&custom_title=Most%20used%20languages" width="290" alt="Most used languages"/>
 <img src="https://github-readme-streak-stats-blush-zeta.vercel.app/?user=MihaelaAghirculesei&theme=radical&hide_border=true" width="468" alt="GitHub Streak"/>
 
 </div>
@@ -271,7 +312,7 @@ Original title: Economist licențiat, specialization Contabilitate și informati
 
 ## 🌍 Availability
 
-- **Roles:** Fullstack Developer (Python/FastAPI + Angular) · Backend Developer (Python/FastAPI) · Frontend Developer (Angular / TypeScript)
+- **Roles:** Fullstack Developer (Python/FastAPI + Angular) · Backend Developer (Python/FastAPI, Java/Spring Boot) · Frontend Developer (Angular / TypeScript)
 - **Location:** Wolfsburg · remote within the EU
 - **Languages:** Romanian & Italian (native) · Fluent German (all professional experience in German) · English B1 (reading/writing), A2 (speaking)
 - 🇪🇺 **EU citizenship** (Romania & Italy) – full right to work in Germany and the entire EU, no visa, no sponsorship.
