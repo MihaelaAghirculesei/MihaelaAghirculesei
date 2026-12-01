@@ -11,19 +11,34 @@ USERNAME = "MihaelaAghirculesei"
 DESKTOP_PATH = "imgs/year-activity.png"
 MOBILE_PATH = "imgs/year-activity-mobile.png"
 
-url = f"https://github-contributions-api.jogruber.de/v4/{USERNAME}?y=last"
+MONTHS_SHOWN = 12
+
+# Exactly the last 12 *complete* calendar months, computed from the
+# calendar rather than from whatever window the API returns. The API's
+# rolling "y=last" window starts on a varying day (e.g. 30 Nov of the
+# previous year), which produced a 13th, partial first month. Fixing the
+# window also makes the output identical for every run within a month,
+# so the workflow can safely run more than once.
+today = datetime.date.today()
+months = []
+y, m = today.year, today.month
+for _ in range(MONTHS_SHOWN):
+    m -= 1
+    if m == 0:
+        y, m = y - 1, 12
+    months.append((y, m))
+months.reverse()
+
+years = sorted({y for y, _ in months})
+url = f"https://github-contributions-api.jogruber.de/v4/{USERNAME}?" + "&".join(f"y={y}" for y in years)
 with urllib.request.urlopen(url) as r:
     data = json.load(r)
 
-contributions = data["contributions"]
-
 monthly = defaultdict(int)
-for c in contributions:
+for c in data["contributions"]:
     d = datetime.date.fromisoformat(c["date"])
     monthly[(d.year, d.month)] += c["count"]
 
-current_month = (datetime.date.today().year, datetime.date.today().month)
-months = sorted(m for m in monthly.keys() if m != current_month)
 values = [monthly[m] for m in months]
 labels = [datetime.date(y, m, 1).strftime("%b %y") for (y, m) in months]
 
